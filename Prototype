@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+
+namespace PrototypePattern
+{
+    public interface IGraphicPrototype
+    {
+        IGraphicPrototype Clone();
+    }
+
+    public class GraphicElement : IGraphicPrototype
+    {
+        public string Color { get; set; }
+        public string Font { get; set; }
+        public List<string> Layers { get; set; }
+
+        public GraphicElement()
+        {
+            Layers = new List<string>();
+        }
+
+        public IGraphicPrototype Clone()
+        {
+            return new GraphicElement
+            {
+                Color = this.Color,
+                Font = this.Font,
+                Layers = new List<string>(this.Layers)
+            };
+        }
+
+        public void Display()
+        {
+            Console.WriteLine($"Color: {Color}, Font: {Font}, Layers: {Layers.Count}");
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            GraphicElement prototype = new GraphicElement
+            {
+                Color = "Dark Navy Blue",
+                Font = "Arial"
+            };
+            prototype.Layers.AddRange(new[] { "Layer1", "Layer2", "Layer3" });
+
+            GraphicElement clone = (GraphicElement)prototype.Clone();
+            clone.Color = "Red";
+
+            prototype.Display();
+            clone.Display();
+        }
+    }
+}
